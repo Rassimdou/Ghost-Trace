@@ -1,0 +1,22 @@
+﻿name: staging replay check
+
+on:
+  push:
+    branches:
+      - main
+      - incident-replay
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show branch and commit
+        run: |
+          echo "branch=${GITHUB_REF_NAME}"
+          echo "sha=${GITHUB_SHA}"
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: List files
+        run: find . -maxdepth 3 -type f | sort
